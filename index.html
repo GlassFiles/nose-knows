@@ -31,14 +31,14 @@
   .screen.active{display:block}
   @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
-  /* top bar */
+  
   .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
   .brand{font-family:"Bricolage Grotesque";font-weight:800;font-size:15px;color:var(--amber2);letter-spacing:.04em;text-transform:uppercase}
   .iconbtn{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;
     padding:8px 14px;font:600 13px Inter;cursor:pointer}
   .iconbtn:hover{background:rgba(255,246,227,.12)}
 
-  /* start */
+  
   .hero{text-align:center;padding:24px 0 10px}
   .hero h1{font-size:clamp(40px,9vw,72px);line-height:.95;margin:14px 0 12px}
   .hero h1 span{color:var(--amber)}
@@ -57,7 +57,7 @@
   .big:active{transform:translateY(5px);box-shadow:0 3px 0 #9a5a06}
   .best{text-align:center;color:var(--muted);font-size:13px;margin-top:16px}
 
-  /* game */
+  
   .hud{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
   .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
   .stat b{display:block;font:800 24px "Bricolage Grotesque"}
@@ -105,7 +105,7 @@
     animation:floatUp 1s ease-out forwards;text-shadow:0 2px 10px rgba(0,0,0,.5)}
   @keyframes floatUp{to{transform:translateY(-70px);opacity:0}}
 
-  /* end */
+  
   .result{text-align:center}
   .result .rank{font-size:clamp(30px,7vw,48px);margin:8px 0;color:var(--amber2)}
   .result .score{font:800 64px "Bricolage Grotesque"}
@@ -144,7 +144,7 @@
   .lcard .met{color:var(--good)}
   .empty{color:var(--muted);text-align:center;padding:20px}
 
-  /* ---------- live ---------- */
+  
   .big.alt{background:transparent;color:var(--amber2);border:2px solid var(--amber);box-shadow:none;margin-top:12px;font-size:17px;padding:14px}
   .big.alt:active{transform:translateY(2px)}
   .big:disabled{opacity:.45;cursor:default}
@@ -254,7 +254,7 @@
     <button class="iconbtn" id="muteBtn" aria-label="Toggle sound">🔊 Sound on</button>
   </div>
 
-  <!-- START -->
+  
   <section class="screen active" id="start">
     <div class="hero">
       <svg class="pint" viewBox="0 0 110 150" aria-hidden="true">
@@ -298,7 +298,7 @@
     </div>
   </section>
 
-  <!-- LIVE MENU -->
+  
   <section class="screen" id="liveMenu">
     <div class="libhead"><button class="iconbtn" id="liveBack">← Back</button><h2>Live game</h2></div>
     <p class="libsub">Run a session for your panel. The trainer hosts on one screen (projector, TV or shared Teams screen) and everyone joins on their own phone or laptop.</p>
@@ -325,12 +325,12 @@
     </div>
   </section>
 
-  <!-- HOST -->
+  
   <section class="screen" id="host"><div id="hostView"></div></section>
-  <!-- PLAYER -->
+  
   <section class="screen" id="player"><div id="playerView"></div></section>
 
-  <!-- LIBRARY -->
+  
   <section class="screen" id="library">
     <div class="libhead">
       <button class="iconbtn" id="libBack">← Back</button>
@@ -342,7 +342,7 @@
     <div id="libList"></div>
   </section>
 
-  <!-- GAME -->
+  
   <section class="screen" id="game">
     <div class="hud">
       <div class="stat"><span>Score</span><b id="score">0</b></div>
@@ -368,7 +368,7 @@
     </div>
   </section>
 
-  <!-- END -->
+  
   <section class="screen" id="end">
     <div class="result">
       <div class="label" style="margin-top:10px">Your sensory rank</div>
@@ -387,8 +387,8 @@
 </div>
 
 <script>
-/* ============ SENSORY DATA: all 114 beer flavour standards ============ */
-/* [chemical, descriptor, what it smells/tastes like, typical origin, category, confusion-group, tip] */
+ 
+ 
 const RAW = [
 ["2,3,5-Trimethylpyrazine","Dark chocolate","Dark chocolate, cocoa, roasted nuts","Maillard reactions when malt is roasted at high temperature (dark and chocolate malts)","Malt","roast","Pyrazines are the toasty backbone of porters and stouts."],
 ["2,3-Butanedione","Diacetyl","Butter, butterscotch, butter popcorn","Yeast by-product (from alpha-acetolactate) not reabsorbed due to short maturation, or Pediococcus infection","Yeast","butter","Brewers hold a 'diacetyl rest' so yeast can reabsorb it. Some tasters are partly blind to it."],
@@ -544,9 +544,9 @@ const EXTRA = [
    fact:"Roasting at high temperatures drives Maillard reactions and pyrolysis, giving stouts and porters their colour and roast."},
 ];
 
-/* ============ QUESTION BUILDER ============ */
+ 
 const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
-/* Core 32: the core set of tasting standards */
+ 
 const CORE_NAMES = ["Acetaldehyde","Acetic acid","Ethyl butyrate","Ethyl hexanoate","Isoamyl acetate","Eugenol",
  "4-Vinyl guaiacol","2,6-Dichlorophenol","Butyric acid","2-Aminoacetophenone","Alpha-pinene","Hop oil extract",
  "Sucrose octaacetate","Sucralose","Citric acid","Ferrous sulphate","Geraniol","D-Limonene","Oxidized",
@@ -566,12 +566,12 @@ const TOPICS = {
   taste:{label:"Taste & mouthfeel", cats:["Taste"]},
 };
 let TOPIC="all";
-/* coverage: which standards this player has answered correctly */
+ 
 let MET=new Set();
 try{ MET=new Set(JSON.parse(localStorage.getItem("nk_met")||"[]")); }catch(e){}
 function saveMet(){ try{ localStorage.setItem("nk_met",JSON.stringify([...MET])); }catch(e){} if(typeof pushProgress==="function") pushProgress(); }
 
-/* 3 distractors from different confusion-groups, with distinct values for the field */
+ 
 let DPOOL=null;
 function distractors(c, field){
   const out=[], groups=new Set([c.g]), vals=new Set([c[field]]);
@@ -584,7 +584,7 @@ function distractors(c, field){
 function buildQuestions(n){
   const pool=COMPOUNDS.filter(c=>inTopic(TOPIC,c));
   DPOOL = pool.length>=12 ? pool : COMPOUNDS;
-  // unmet standards first so players work through the whole list
+  
   const ordered=[...shuffle(pool.filter(c=>!MET.has(c.id))), ...shuffle(pool.filter(c=>MET.has(c.id)))];
   const useExtra = TOPIC==="all"||TOPIC==="taste";
   const extras=useExtra?shuffle(EXTRA):[];
@@ -610,7 +610,7 @@ function buildQuestions(n){
   return shuffle(qs);
 }
 
-/* ============ SOUND (Web Audio) ============ */
+ 
 let ctx=null, muted=false;
 try{ muted = localStorage.getItem("nk_muted")==="1"; }catch(e){}
 function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(ctx&&ctx.state==="suspended") ctx.resume(); return ctx; }
@@ -630,7 +630,7 @@ function noise(dur,vol=.2,freq=3000,when=0,q=1,type="bandpass"){
   s.connect(f).connect(g).connect(c.destination); s.start(t);
 }
 const SFX={
-  pop(){ tone(380,.12,"sine",.35,0,90); noise(.5,.12,5000,.06,.7,"highpass"); }, // bottle cap + fizz
+  pop(){ tone(380,.12,"sine",.35,0,90); noise(.5,.12,5000,.06,.7,"highpass"); }, 
   correct(){ [523,659,784,1047].forEach((f,i)=>tone(f,.18,"triangle",.18,i*.07)); },
   wrong(){ tone(180,.35,"sawtooth",.12,0,110); tone(150,.4,"square",.06,.05,90); },
   tick(){ tone(1200,.04,"square",.06); },
@@ -640,7 +640,7 @@ const SFX={
   pour(){ noise(1.2,.12,900,0,.8); noise(1.6,.06,5000,.5,.5,"highpass"); },
 };
 
-/* ============ GAME STATE ============ */
+ 
 const $=id=>document.getElementById(id);
 let LEVEL={t:15,n:12,name:"Taster"};
 let S={};
@@ -661,7 +661,7 @@ showBest();
 $("startBtn").onclick=startGame;
 $("againBtn").onclick=()=>{ SFX.click(); show("start"); showBest(); renderCover(); };
 
-/* topics */
+ 
 function renderTopics(){
   $("topics").innerHTML=Object.entries(TOPICS).map(([k,t])=>{
     const n=COMPOUNDS.filter(c=>inTopic(k,c)).length;
@@ -683,7 +683,7 @@ $("resetBtn").onclick=()=>{
   MET=new Set(); saveMet(); resetArmed=false; $("resetBtn").textContent="↺ Reset progress"; renderCover(); SFX.wrong();
 };
 
-/* library */
+ 
 let LIBCAT="all";
 function renderLib(){
   const qv=$("libSearch").value.trim().toLowerCase();
@@ -778,7 +778,7 @@ $("fiftyBtn").onclick=()=>{
 };
 $("skipBtn").onclick=()=>{
   if(!S.skip||locked) return; S.skip=false; $("skipBtn").disabled=true;
-  // skip: no penalty to streak, no points
+  
   locked=true; cancelAnimationFrame(timer); SFX.click();
   const q=S.qs[S.i]; document.querySelectorAll(".ans").forEach(b=>{b.disabled=true; if(b.dataset.v===q.a) b.classList.add("right");});
   S.log.push({ok:false,short:q.short,skipped:true});
@@ -804,7 +804,7 @@ function endGame(){
   if(pct>=.6){ SFX.fanfare(); confetti(); } else SFX.pour();
 }
 
-/* ============ VISUALS ============ */
+ 
 (function bubbles(){
   const host=$("bubbles");
   for(let i=0;i<26;i++){
@@ -830,19 +830,11 @@ document.addEventListener("keydown",e=>{
 });
 
 
-/* ================================================================
-   NO-ACCOUNT MODE (peer-to-peer)
-   When the page is opened from a normal web address (not inside Claude),
-   the host's browser *is* the server: it keeps the game data in memory and
-   players' browsers reach it through public MQTT relays (see RelayPeer below),
-   which works across different networks, including mobile data.
-   Same game logic as Claude mode: it talks to a small db look-alike.
-   ================================================================ */
+
+
 const PEER_PREFIX="nose-knows-core32-v1-";
-/* Relay transport: the same calls the game made on PeerJS, carried over public MQTT
-   brokers (secure WebSockets). Every message is sent through every broker that is
-   connected and de-duplicated on arrival, so one broker being down or blocked does
-   not stop the game. No accounts; works on mobile data and most Wi-Fi. */
+
+
 const MQTT_SRC=["https://cdn.jsdelivr.net/npm/mqtt@5.16.1/dist/mqtt.min.js","https://unpkg.com/mqtt@5.16.1/dist/mqtt.min.js"];
 const BROKERS=[{url:"wss://public.cloud.shiftr.io:443/mqtt",username:"public",password:"public"},{url:"wss://broker.emqx.io:8084/mqtt"},{url:"wss://broker.hivemq.com:8884/mqtt"}];
 const RELAY_ROOT="nk-relay-v1/";
@@ -886,7 +878,7 @@ class RelayPeer extends RelayEmitter{
   }
   _ready(){
     if(!this.claim){ this._open=true; this.emit("open",this.id); return; }
-    // a host claims its room id: ask whether anyone already holds it
+    
     try{ this._pub(this.id,{t:"probe",n:this.nonce}); }catch(e){}
     setTimeout(()=>{
       if(this.destroyed) return;
@@ -924,7 +916,7 @@ class RelayPeer extends RelayEmitter{
       case "ack": if(c&&!c.open&&c.remote===m.from){ c.open=true; c.lastSeen=Date.now(); clearInterval(c._retry); c.emit("open"); } return;
       case "d":
         if(c&&c.remote===m.from){ c.lastSeen=Date.now(); if(c.open) c.emit("data",m.d); }
-        else if(this.claim&&m.from) try{ this._pub(m.from,{t:"x",cid:m.cid}); }catch(e){}   // unknown link: tell the player to reconnect
+        else if(this.claim&&m.from) try{ this._pub(m.from,{t:"x",cid:m.cid}); }catch(e){}   
         return;
       case "hb": if(c&&c.remote===m.from) c.lastSeen=Date.now(); return;
       case "x": if(c&&c.remote===m.from) c._drop(); return;
@@ -962,7 +954,7 @@ const jclone=v=>v===undefined?undefined:JSON.parse(JSON.stringify(v));
 function deepMerge(a,b){ for(const [k,v] of Object.entries(b)){ if(v&&typeof v==="object"&&!Array.isArray(v)&&a[k]&&typeof a[k]==="object"&&!Array.isArray(a[k])) deepMerge(a[k],v); else a[k]=v; } return a; }
 const colOf=p=>p.split("/").slice(0,-1).join("/");
 
-/* in-memory store with the same calls the game uses on Claude's db */
+ 
 function makeLocalDb(onWrite){
   const store=new Map(), dl=new Map(), cl=new Map();
   const add=(m,k,f)=>{ if(!m.has(k)) m.set(k,new Set()); m.get(k).add(f); return ()=>m.get(k).delete(f); };
@@ -990,12 +982,12 @@ function peerOnce(id){
     let p; try{ p=id?new Peer(id,{debug:0}):new Peer({debug:0}); }catch(e){ return rej({type:"init"}); }
     const t=setTimeout(()=>{ try{p.destroy()}catch(e){} rej({type:"timeout"}); },12000);
     const onErr=e=>{ clearTimeout(t); try{p.destroy()}catch(x){} rej({type:e&&e.type||"error"}); };
-    p.on("open",()=>{ clearTimeout(t); p.off("error",onErr); res(p); });   // later link errors must not tear down the peer
+    p.on("open",()=>{ clearTimeout(t); p.off("error",onErr); res(p); });   
     p.on("error",onErr);
   });
 }
 
-/* ---------- host side ---------- */
+ 
 function p2pSave(){ clearTimeout(NET.saveT); NET.saveT=setTimeout(()=>lsSet("nk_p2p_"+NET.code,NET.local._dump()),400); }
 function p2pBroadcast(path,data){ for(const c of NET.conns){ try{ c.send({push:path,data}); }catch(e){} } }
 function p2pOnline(){ H.online=new Set([...NET.conns].map(c=>c._pid).filter(Boolean)); if(typeof renderHostPlayersOnly==="function") renderHostPlayersOnly(); }
@@ -1015,7 +1007,7 @@ async function p2pHostStart(resumeCode){
         conn.on("close",()=>{ NET.conns.delete(conn); p2pOnline(); });
         conn.on("error",()=>{ NET.conns.delete(conn); p2pOnline(); });
       });
-      peer.on("disconnected",()=>{ try{ peer.reconnect(); }catch(e){} });  // lost the broker; existing player links keep working
+      peer.on("disconnected",()=>{ try{ peer.reconnect(); }catch(e){} });  
       return code;
     }catch(e){
       if(e.type==="unavailable-id"){ if(resumeCode){ await sleep(2000); continue; } continue; }
@@ -1032,7 +1024,7 @@ function p2pServe(conn,m){
   const isPlayerDoc=/^rooms\/[A-Z]{4}\/players\/[A-Za-z0-9_\-.~:@+]{1,120}$/.test(path)&&path.startsWith(base+"/players/");
   try{
     if(m.op==="get"){
-      if(path!==base&&!isPlayerDoc) return reply({ok:true,data:null});          // answer key etc. never leave the host
+      if(path!==base&&!isPlayerDoc) return reply({ok:true,data:null});          
       return reply({ok:true,data:NET.local._get(path)??null});
     }
     if((m.op==="set"||m.op==="update")&&isPlayerDoc){
@@ -1048,7 +1040,7 @@ function p2pServe(conn,m){
 }
 function p2pHostStop(){ try{ NET.peer&&NET.peer.destroy(); }catch(e){} NET.peer=null; NET.conns=new Set(); }
 
-/* ---------- player side: a db look-alike that forwards calls to the host ---------- */
+ 
 async function p2pConnect(code){
   if(!(await loadPeerJs())) throw {msg:"Couldn't load the connection library. Check your internet connection."};
   if(NET.remote) NET.remote.close();
@@ -1101,18 +1093,12 @@ async function p2pConnect(code){
   return NET.remote;
 }
 
-/* ================================================================
-   LIVE MULTIPLAYER
-   Host-authoritative: the host device owns rooms/<CODE> (game state).
-   Each player writes only rooms/<CODE>/players/<pid> (name, team, answers).
-   The host freezes answers when a question closes and scores from that,
-   so late writes never change results. room "nudge" messages make updates
-   arrive fast; db snapshots + polling make it work without them.
-   ================================================================ */
+
+
 const ARTIFACT_URL = "";
 const SHAPES=["▲","◆","●","■"];
 const TEAMS=[{k:"hops",n:"Hops",e:"🌿"},{k:"malt",n:"Malt",e:"🌾"},{k:"yeast",n:"Yeast",e:"🧫"},{k:"water",n:"Water",e:"💧"}];
-/* player names and badges: a random beer-flavoured default the player can change */
+ 
 const AVATARS=["🍺","🍻","🌾","🌿","🧫","💧","👃","👅","🍋","🍌","🍏","🍒","🍯","🌰","☕","🍫","🔥","🪵","🧪","🥨"];
 const NAME_A=["Hoppy","Malty","Hazy","Crisp","Toasty","Smoky","Zesty","Funky","Nutty","Biscuity","Fruity","Floral","Roasty","Golden","Juicy","Tart","Mellow","Spicy","Frothy","Bright"];
 const NAME_B=["Badger","Brewer","Cellarer","Firkin","Taster","Nose","Hophead","Masher","Barley","Cask","Pint","Stout","Porter","Lager","Saison","Bitter","Wort","Tankard"];
@@ -1123,7 +1109,7 @@ function renderAvPicker(id){ const el=$(id); if(!el) return; el.innerHTML=AVATAR
   el.querySelectorAll(".av").forEach(b=>b.onclick=()=>{ SFX.click(); MY_AV=b.dataset.a; lsSet("nk_me",{...(lsGet("nk_me",null)||{}),av:MY_AV}); renderAvPicker(id); }); }
 const GRACE_MS=2000;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const rich=s=>esc(s).replace(/&lt;(\/?)(em|b|i)&gt;/g,"<$1$2>");   // only allow our own simple tags from shared data
+const rich=s=>esc(s).replace(/&lt;(\/?)(em|b|i)&gt;/g,"<$1$2>");   
 const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const lsSet=(k,v)=>{try{ v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v)) }catch(e){}};
 const ME=lsGet("nk_me",null)||{}; let MY_AV=avOf(ME.av)||pickOne(AVATARS);
@@ -1145,7 +1131,7 @@ function friendlyErr(e){
 }
 async function retry(fn,tries=3){ let last; for(let i=0;i<tries;i++){ try{ return await fn(); }catch(e){ last=e; const c=errCode(e); if(c!=="unavailable"&&c!=="resource_exhausted") throw e; await sleep(400+Math.random()*700*(i+1)); } } throw last; }
 
-/* ---------- capability start-up ---------- */
+ 
 (async function initLive(){
   let tries=0; while(!(window.claude&&window.claude.use) && tries<20){ await sleep(150); tries++; }
   if(window.claude&&window.claude.use){
@@ -1166,7 +1152,7 @@ function handleHash(){
   if(m){ openLiveMenu(); $("joinCode").value=m[1].toUpperCase(); setTimeout(()=>$("joinName").focus(),50); }
 }
 
-/* ---------- progress sync across a person's devices ---------- */
+ 
 let pushTimer=null;
 function progressRef(){ return (L.db&&L.uid) ? L.db.doc(`data/users/${safeSeg(L.uid)}/progress`) : null; }
 async function pullProgress(){
@@ -1189,7 +1175,7 @@ function pushProgress(){
   },1500);
 }
 
-/* ---------- live menu ---------- */
+ 
 const HOSTCFG=lsGet("nk_hostcfg",{topic:"core",n:15,secs:20,teams:false,auto:false});
 if(!TOPICS[HOSTCFG.topic]) HOSTCFG.topic="core";
 if(![5,10,15,20,30].includes(HOSTCFG.autoSecs)) HOSTCFG.autoSecs=10;
@@ -1235,7 +1221,7 @@ async function renderResume(){
 }
 function liveMsg(t){ const el=$("liveMsg"); el.textContent=t||""; el.style.display=t?"block":"none"; }
 
-/* ---------- named room (presence + fast nudges) ---------- */
+ 
 async function joinNamedRoom(code,presence,onNudge,onPeers){
   if(!L.room) return null;
   try{
@@ -1248,9 +1234,8 @@ async function joinNamedRoom(code,presence,onNudge,onPeers){
 }
 function nudge(r,data){ if(r) r.emit("nudge",data).catch(()=>{}); }
 
-/* ================================================================
-   HOST
-   ================================================================ */
+
+
 const H={code:null,room:null,qs:null,frozen:{},players:{},online:null,unsub:null,poll:null,timer:null,deadline:0,chain:Promise.resolve(),kchain:Promise.resolve(),nr:null,lastTick:-1,auto:null,closing:false,autoTick:null,autoAt:0,me:null,myPicks:{}};
 function buildLive(cfg){
   const sT=TOPIC, sM=MET; TOPIC=cfg.topic; MET=new Set(); let qs;
@@ -1388,7 +1373,7 @@ function scheduleAuto(ms){
   const upd=()=>{ const b=$("hNext"); if(!b||!H.room||H.room.status!=="reveal") return; const s=Math.max(0,Math.ceil((H.autoAt-Date.now())/1000)); b.textContent=(H.room.qi+1<H.room.total?"Next question":"Final results")+` in ${s}s →`; };
   upd(); H.autoTick=setInterval(upd,250);
 }
-/* the host can play along on the host screen (name given in setup) */
+ 
 function hostPick(i){
   const r=H.room; if(!H.me||!r||r.status!=="question") return;
   const qi=r.qi, mine=H.players[L.pid];
@@ -1439,7 +1424,7 @@ async function cleanupOldRooms(){
   }catch(e){}
 }
 
-/* ---------- host rendering ---------- */
+ 
 const LINK_SET = /^https:\/\/claude\.ai\/artifact\/[A-Za-z0-9]+$/.test(ARTIFACT_URL);
 function joinLink(){ return L.mode==="p2p" ? location.href.split("#")[0]+"#join-"+H.code : LINK_SET ? `${ARTIFACT_URL}#join-${H.code}` : ""; }
 function renderHostPlayersOnly(){
@@ -1543,9 +1528,8 @@ function drawQR(){
   qrLoading.then(go,()=>{ el.style.display="none"; });
 }
 
-/* ================================================================
-   PLAYER
-   ================================================================ */
+
+
 const P={code:null,name:"",ref:null,room:null,me:null,unsub:null,poll:null,lastSeq:0,qiShown:-1,qStart:0,picks:{},timer:null,nr:null,chain:Promise.resolve(),fetching:false,lastStatus:null};
 async function joinGame(codeIn,nameIn){
   liveMsg(""); ac();
@@ -1662,7 +1646,7 @@ document.addEventListener("keydown",e=>{
   const k="abcd".indexOf(e.key.toLowerCase()); if(k>=0) pick(k);
 });
 
-/* ---------- wiring ---------- */
+ 
 $("liveBtn").onclick=()=>{ SFX.click(); openLiveMenu(); };
 $("liveBack").onclick=()=>{ SFX.click(); show("start"); };
 $("hostBtn").onclick=()=>{ if(!$("hostName").value.trim()&&!confirmTap("hostBtn","Add your name to play too, or tap again")){ $("hostName").focus(); return; } hostCreate(); };
